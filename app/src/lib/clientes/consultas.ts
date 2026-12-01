@@ -55,12 +55,6 @@ export async function contarAtivos(workspaceId: string) {
   return count ?? 0;
 }
 
-export async function existeMigrado() {
-  const supabase = await createClient();
-  const { count } = await supabase.from("clients").select("id", { count: "exact", head: true }).eq("migrated", true);
-  return (count ?? 0) > 0;
-}
-
 /** Cliente com o mesmo CPF (em qualquer workspace). */
 export async function buscarPorCpf(cpf: string) {
   const supabase = await createClient();

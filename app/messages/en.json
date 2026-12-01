@@ -76,15 +76,6 @@
       "vazioDescricao": "No leads with a contact due today or overdue.",
       "verTodos": "View all ({total})"
     },
-    "passos": {
-      "titulo": "Getting started",
-      "progresso": "{feitos} of {total} done",
-      "feito": "done",
-      "passoLogin": "Sign in to Atreides",
-      "passoConsultores": "Invite the advisors",
-      "passoLead": "Add the first lead",
-      "passoMigracao": "Migrate Erick's clients"
-    },
     "atencao": {
       "titulo": "Attention",
       "descricao": "Drifts, overdue reviews and pending items.",

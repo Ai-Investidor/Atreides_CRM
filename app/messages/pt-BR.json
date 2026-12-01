@@ -76,15 +76,6 @@
       "vazioDescricao": "Nenhum lead com contato marcado para hoje ou atrasado.",
       "verTodos": "Ver todos ({total})"
     },
-    "passos": {
-      "titulo": "Primeiros passos",
-      "progresso": "{feitos} de {total} concluídos",
-      "feito": "concluído",
-      "passoLogin": "Acessar o Atreides",
-      "passoConsultores": "Convidar os consultores",
-      "passoLead": "Cadastrar o primeiro lead",
-      "passoMigracao": "Migrar os clientes do Erick"
-    },
     "atencao": {
       "titulo": "Atenção",
       "descricao": "Desvios, revisões vencidas e pendências.",

@@ -229,7 +229,7 @@ Pontos de quebra: `sm` 640px · `md` 768px · `lg` 1024px · `xl` 1280px.
 ### Painel
 - Saudação pelo horário e data por extenso no sobretítulo.
 - Indicadores no topo, com o principal destacado (patrimônio sob consultoria).
-- Coluna principal: agenda do dia e retornos de leads. Coluna lateral: primeiros passos, atenção e a citação do dia.
+- Coluna principal: agenda do dia e retornos de leads. Coluna lateral: atenção e a citação do dia.
 
 ### Confirmações destrutivas
 - Sempre um `Dialog` centralizado, com título que diz a ação ("Encerrar cliente"), consequência na descrição e botão `danger` com o verbo da ação.
@@ -321,3 +321,4 @@ Nenhuma no momento.
 - 21/11/2026: design system completo: tokens revistos (fundo de trabalho, superfícies, estado "info"), raio 6px/10px e sombra discreta em vez de cantos de 4px sem sombra; biblioteca de componentes (Radix + Lucide + CVA); nova estrutura com menu agrupado, seletor de workspace, barra superior e painel redesenhado; referência viva em `/componentes`.
 - 21/11/2026: `Select` nativo substituído por componente sobre o Radix Select (a lista nativa abria fora de posição e sem a aparência do sistema); estilos globais movidos para a camada `base` do Tailwind (o contorno de foco global sobrepunha os componentes).
 - 22/11/2026: modelo único de PDF para o cliente (seção 7.1), usado por diagnóstico, planejamento, relatório e plano de aportes.
+- 01/12/2026: card "Primeiros passos" removido do painel (não fazia mais sentido).

@@ -7,8 +7,6 @@ import {
   BriefcaseBusiness,
   CalendarDays,
   CalendarClock,
-  Circle,
-  CircleCheck,
   Target,
   Users,
   Wallet,
@@ -26,7 +24,7 @@ import { CardAgendaHoje } from "@/components/agenda/card-agenda-hoje";
 import { contarProximos7Dias, reunioesDeHoje } from "@/lib/agenda/consultas";
 import { CardTarefas } from "@/components/tarefas/card-tarefas";
 import { membrosAtivos, tarefasDeHoje } from "@/lib/tarefas/consultas";
-import { contarAtivos, existeMigrado } from "@/lib/clientes/consultas";
+import { contarAtivos } from "@/lib/clientes/consultas";
 
 export const metadata: Metadata = { title: "Painel" };
 
@@ -43,7 +41,7 @@ function dataPorExtenso(locale: string) {
 
 export default async function PainelPage() {
   const [t, locale, sessao] = await Promise.all([getTranslations("painel"), getLocale(), obterSessao()]);
-  const [leadsAbertos, retornos, reunioesHoje, reunioesSemana, tarefasHoje, membros, clientesAtivos, migrou] = sessao
+  const [leadsAbertos, retornos, reunioesHoje, reunioesSemana, tarefasHoje, membros, clientesAtivos] = sessao
     ? await Promise.all([
         contarAbertos(sessao.atual.id),
         listarRetornos(sessao.atual.id),
@@ -52,22 +50,13 @@ export default async function PainelPage() {
         tarefasDeHoje(sessao.atual.id, sessao.perfil.id),
         membrosAtivos(),
         contarAtivos(sessao.atual.id),
-        existeMigrado(),
       ])
-    : [0, [], [], 0, [], [], 0, false];
+    : [0, [], [], 0, [], [], 0];
   const primeiroNome = sessao?.perfil.full_name.split(" ")[0] ?? "";
   const hoje = dataPorExtenso(locale);
 
   const citacao = citacaoDoDia();
   const tLogin = await getTranslations("login");
-
-  const primeirosPassos = [
-    { chave: "passoLogin", feito: true },
-    { chave: "passoConsultores", feito: (sessao?.workspaces.length ?? 0) > 1 },
-    { chave: "passoLead", feito: leadsAbertos > 0 },
-    { chave: "passoMigracao", feito: migrou },
-  ] as const;
-  const feitos = primeirosPassos.filter((p) => p.feito).length;
 
   return (
     <Page className="flex flex-col gap-8">
@@ -125,35 +114,6 @@ export default async function PainelPage() {
 
         {/* Coluna lateral */}
         <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader>
-              <div>
-                <CardTitle>{t("passos.titulo")}</CardTitle>
-                <CardDescription>{t("passos.progresso", { feitos, total: primeirosPassos.length })}</CardDescription>
-              </div>
-            </CardHeader>
-            <CardContent className="pb-5">
-              <div className="mb-4 h-1.5 overflow-hidden rounded-full bg-divisoria" role="progressbar" aria-valuemin={0} aria-valuemax={primeirosPassos.length} aria-valuenow={feitos}>
-                <div className="h-full rounded-full bg-marinho" style={{ width: `${(feitos / primeirosPassos.length) * 100}%` }} />
-              </div>
-              <ul className="flex flex-col gap-3">
-                {primeirosPassos.map(({ chave, feito }) => (
-                  <li key={chave} className="flex items-start gap-3 text-sm">
-                    {feito ? (
-                      <CircleCheck className="mt-0.5 size-[18px] shrink-0 text-ok" aria-hidden="true" />
-                    ) : (
-                      <Circle className="mt-0.5 size-[18px] shrink-0 text-borda-forte" aria-hidden="true" />
-                    )}
-                    <span className={feito ? "text-texto-3 line-through decoration-borda-forte" : "text-texto"}>
-                      {t(`passos.${chave}`)}
-                      <span className="sr-only">{feito ? ` (${t("passos.feito")})` : ""}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-
           <Card>
             <CardHeader>
               <div>
